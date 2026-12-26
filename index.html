@@ -4155,7 +4155,7 @@ a.f-row:hover{background:rgba(245,179,1,.07)}
  }
  function guard(){
   var h=location.hash||'';
-  var ok=['','#home','#categories','#products','#why','#partner','#faq','#sports-jerseys','#tracksuits','#about','#contact','#privacy','#terms','#guides'].indexOf(h)>-1 || /HS-(JRS|TRK)-/.test(h) || h.indexOf('#sports-jerseys/')===0 || h.indexOf('#tracksuits/')===0 || h.indexOf('#guides/')===0 || h.indexOf('#guide/')===0;
+  var ok=['','#home','#categories','#products','#why','#partner','#faq','#sports-jerseys','#tracksuits','#about','#contact','#privacy','#terms','#guides'].indexOf(h)>-1 || /HS-(JRS|TRK)-/.test(h) || h.indexOf('#sports-jerseys/')===0 || h.indexOf('#tracksuits/')===0 || h.indexOf('#guides/')===0 || h.indexOf('#guide')===0;
   if(!ok){location.hash='#home';}
  }
  document.addEventListener('DOMContentLoaded',function(){clean();guard();});
