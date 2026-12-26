@@ -1729,7 +1729,7 @@ a.f-row:hover{background:rgba(245,179,1,.07)}
         <div>
           <div class="dash"></div>
           <h2>Our Categories</h2>
-          <p>Featured custom sportswear categories, each with six sample designs made to order in Sialkot. New to ordering? Start with our <a href="#guides" style="color:var(--gold2);font-weight:700;text-decoration:underline;text-underline-offset:3px">guides</a>.</p>
+          <p>Eleven custom sportswear categories — jerseys, uniforms, tracksuits, hoodies, gym wear, gloves, caps and accessories, each with six sample designs made to order in Sialkot. New to ordering? Start with our <a href="#guides" style="color:var(--gold2);font-weight:700;text-decoration:underline;text-underline-offset:3px">guides</a>.</p>
         </div>
         <a class="btn btn-outline" href="#categories">View All Categories <span class="arr">→</span></a>
       </div>
@@ -4135,16 +4135,15 @@ a.f-row:hover{background:rgba(245,179,1,.07)}
 </script>
 
 <style>
-.cat-card:not([data-card="jerseys"]):not([data-card="tracksuits"]){display:none!important}
 </style>
 <script>
 (function(){
  var allowedCat=['#sports-jerseys','#tracksuits'];
- var blocked=['#hoodies','#sports-gloves','#accessories','#basketball-uniforms','#american-football-kits','#baseball-uniforms','#soccer-kits','#gym-wear','#caps','#guides','#about','#contact','#privacy','#terms'];
+ var blocked=['#hoodies','#sports-gloves','#accessories','#basketball-uniforms','#american-football-kits','#baseball-uniforms','#soccer-kits','#gym-wear','#caps','#guides'];
  function clean(){
   document.querySelectorAll('a[href]').forEach(function(a){
    var h=a.getAttribute('href')||'';
-   if(blocked.some(function(b){return h===b||h.indexOf(b+'/')===0})) a.style.display='none';
+   if(blocked.some(function(b){return h===b||h.indexOf(b+'/')===0})){ if(a.classList.contains('cat-card')){a.removeAttribute('href');a.style.cursor='default';} else a.style.display='none'; }
    if(/HS-(HOD|GLV|ACC|BSK|AFB|BSB|SCR|GYM|CAP)-/.test(h)) a.style.display='none';
   });
   document.querySelectorAll('select option').forEach(function(o){
@@ -4156,7 +4155,7 @@ a.f-row:hover{background:rgba(245,179,1,.07)}
  }
  function guard(){
   var h=location.hash||'';
-  var ok=['','#home','#categories','#products','#why','#partner','#faq','#sports-jerseys','#tracksuits'].indexOf(h)>-1 || /HS-(JRS|TRK)-/.test(h) || h.indexOf('#sports-jerseys/')===0 || h.indexOf('#tracksuits/')===0;
+  var ok=['','#home','#categories','#products','#why','#partner','#faq','#sports-jerseys','#tracksuits','#about','#contact','#privacy','#terms'].indexOf(h)>-1 || /HS-(JRS|TRK)-/.test(h) || h.indexOf('#sports-jerseys/')===0 || h.indexOf('#tracksuits/')===0;
   if(!ok){location.hash='#home';}
  }
  document.addEventListener('DOMContentLoaded',function(){clean();guard();});
