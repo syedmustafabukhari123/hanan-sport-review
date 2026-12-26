@@ -3967,7 +3967,7 @@ a.f-row:hover{background:rgba(245,179,1,.07)}
       {'@type':'Article','headline':g.title,'description':g.intro,'image':g.img,
        'author':{'@id':'#organization'},'publisher':{'@id':'#organization'},
        'mainEntityOfPage':g.hash,'inLanguage':'en'},
-      crumbSchema([['Home','#home'],['Guides','#guides'],[g.title,g.hash]])
+      crumbSchema([['Home','#home'],['Guides'],[g.title,g.hash]])
     ]);
   }
   function setActive(hash){
@@ -4022,7 +4022,7 @@ a.f-row:hover{background:rgba(245,179,1,.07)}
           {'@type':'ItemList','name':'Hanan Sport Guides','numberOfItems':GUIDES.length,
            'itemListElement':GUIDES.map(function(g,i){
              return {'@type':'ListItem','position':i+1,'name':g.title,'url':g.hash};})},
-          crumbSchema([['Home','#home'],['Guides','#guides']])
+          crumbSchema([['Home','#home'],['Guides']])
         ]);
       }else if(hash==='#about'||hash==='#contact'){
         setSchema([
@@ -4139,7 +4139,7 @@ a.f-row:hover{background:rgba(245,179,1,.07)}
 <script>
 (function(){
  var allowedCat=['#sports-jerseys','#tracksuits'];
- var blocked=['#hoodies','#sports-gloves','#accessories','#basketball-uniforms','#american-football-kits','#baseball-uniforms','#soccer-kits','#gym-wear','#caps','#guides'];
+ var blocked=['#hoodies','#sports-gloves','#accessories','#basketball-uniforms','#american-football-kits','#baseball-uniforms','#soccer-kits','#gym-wear','#caps'];
  function clean(){
   document.querySelectorAll('a[href]').forEach(function(a){
    var h=a.getAttribute('href')||'';
@@ -4155,7 +4155,7 @@ a.f-row:hover{background:rgba(245,179,1,.07)}
  }
  function guard(){
   var h=location.hash||'';
-  var ok=['','#home','#categories','#products','#why','#partner','#faq','#sports-jerseys','#tracksuits','#about','#contact','#privacy','#terms'].indexOf(h)>-1 || /HS-(JRS|TRK)-/.test(h) || h.indexOf('#sports-jerseys/')===0 || h.indexOf('#tracksuits/')===0;
+  var ok=['','#home','#categories','#products','#why','#partner','#faq','#sports-jerseys','#tracksuits','#about','#contact','#privacy','#terms','#guides'].indexOf(h)>-1 || /HS-(JRS|TRK)-/.test(h) || h.indexOf('#sports-jerseys/')===0 || h.indexOf('#tracksuits/')===0 || h.indexOf('#guides/')===0 || h.indexOf('#guide/')===0;
   if(!ok){location.hash='#home';}
  }
  document.addEventListener('DOMContentLoaded',function(){clean();guard();});
